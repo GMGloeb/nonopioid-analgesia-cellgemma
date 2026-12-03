@@ -1,0 +1,9 @@
+combo,drg_stress_suppression,excess_stress_supp,cytoprotect_resolution,excess_cytoprotect,r_KD_SCN10A,excess_SCN10A,r_vs_IL1B,cns_r_Morphine_tx,cns_r_Fentanyl_tx
+ANA-NV1 + ANA-NF1,0.1317,-0.0418,0.0459,-0.1125,0.1578,-0.0359,-0.0135,,
+ANA-NF1 + S1RA,0.0675,-0.086,0.0,-0.0183,0.0506,-0.1386,0.0506,,
+Suzetrigine + ANA-CB3,0.0609,-0.152,0.0,-0.058,0.0386,-0.1581,-0.004,0.0084,0.0364
+ANA-CB3 + PF-04457845,0.0264,-0.1865,0.0509,-0.0071,0.0385,-0.1582,0.0123,,
+ANA-NV1 + ANA-CB3,0.0136,-0.1993,0.0,-0.1584,0.0202,-0.1765,0.0001,0.1602,0.2197
+ANA-NV2 + ANA-CB3,-0.0,-0.2129,0.0,-0.058,0.0032,-0.1935,0.0654,,
+Suzetrigine + S1RA,-0.0,-0.088,0.0,-0.0183,0.0106,-0.049,0.0027,,
+Olorinab + Suzetrigine,-0.0,-0.088,0.0,0.0,0.007,-0.0468,0.022,,

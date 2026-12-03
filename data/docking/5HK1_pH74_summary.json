@@ -1,0 +1,23 @@
+{
+  "input_receptor": "data/docking/5HK1_chainA.pdb",
+  "output_pdb": "/Users/garrettgloeb/.gemini/antigravity/scratch/cellgemma-nonopioid-analgesia/data/docking/5HK1_pH74.pdb",
+  "output_pdbqt": "/Users/garrettgloeb/.gemini/antigravity/scratch/cellgemma-nonopioid-analgesia/data/docking/5HK1_pH74.pdbqt",
+  "ph": 7.4,
+  "protonated": true,
+  "backend": "openmm_amber14",
+  "pocket_center": [
+    11.788,
+    37.23,
+    -34.863
+  ],
+  "titratable_states": {
+    "GLU": 15,
+    "ASP": 5,
+    "HID": 5,
+    "HIE": 2,
+    "CYS": 1,
+    "LYS": 1
+  },
+  "total_hydrogens": 1652,
+  "polar_hd_donors": 351
+}

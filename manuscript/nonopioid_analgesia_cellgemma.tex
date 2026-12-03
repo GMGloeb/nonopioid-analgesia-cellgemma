@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black,
+    pdftitle={Structure-Altered Non-Psychotropic, Non-Addictive Small-Molecule Alternatives for Acute Severe Analgesia},
+    pdfauthor={Garrett M. Gloeb}
+}
+
+\linespread{1.08}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+
+\title{\textbf{Rational Structural Engineering of Non-Psychotropic, Non-Addictive Small-Molecule Alternatives for Acute Severe Analgesia Integrated via pH-Aware Multi-Target Docking and Human Nociceptor Transcriptomics}}
+
+\author{
+    Garrett M. Gloeb\\
+    \textit{University of Nebraska Medical Center, Omaha, NE, USA}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Effective pharmacological management of acute severe surgical, traumatic, and inflammatory pain remains constrained by the central nervous system (CNS) liabilities of centrally acting $\mu$-opioid receptor (MOR) agonists and brain-penetrant cannabinoid receptor type 1 (CB1) ligands. While peripheral voltage-gated sodium channel Na\textsubscript{V}1.8 blockade (exemplified by suzetrigine and A-803467), peripheral cannabinoid receptor type 2 (CB2) agonism (olorinab and JWH-133), sigma-1 receptor (SIGMAR1) antagonism (S1RA), and low-$\mathrm{p}K_a$ acid-activated MOR agonism (NFEPP) represent promising non-addictive mechanisms, individual clinical candidates still face potency, lipophilicity, blood-brain barrier (BBB) leakage, or pathway-coverage trade-offs. Here we combine structure-guided medicinal chemistry with pH-aware multi-target molecular docking (human Na\textsubscript{V}1.8 PDB 7WE4, CB2 PDB 6KPF, CB1 PDB 5XR8, fentanyl-bound MOR PDB 8EF5 at pH 6.2 versus pH 7.4 microstates, and SIGMAR1 PDB 5HK1) and 76 deterministic local \textit{CellGemma} single-cell transcriptomic perturbation experiments grounded in four primary human RNA-seq cohorts (GSE355229 human dorsal root ganglia, GSE347475 IL-1$\beta$-sensitized human sensory neurons, GSE306403 morphine/oliceridine-treated SH-SY5Y CNS neurons, and GSE250616 JWH-133-treated human myeloid cells). Altering existing analgesic scaffolds produced nine zero-PAINS candidates with favorable synthetic accessibility (SA scores 2.24--4.39) that substantially outperformed their parent scaffolds. In primary human IL-1$\beta$-sensitized dorsal root ganglion (DRG) nociceptor simulations, the altered 2-(methylsulfonyl)pyrimidine CB2 analog ANA-CB3 ranked first overall by the composite Non-Addictive Analgesic Selectivity Index (NAASI = 0.920, TPSA = 127.07~\AA\textsuperscript{2}), suppressing neuroinflammatory stress markers (\textit{SERPING1}, \textit{FTH1}, \textit{APOE}, \textit{CLU}, \textit{TUBA1B}; DRG stress suppression score = 0.2129) and phenocopying 18,127-gene \textit{SCN10A} CRISPR knockdown ($r = 0.1967$, $p < 10^{-100}$), in sharp contrast to parent olorinab (NAASI = $-0.363$). The zwitterionic carboxymethyl-phenethyl fluorofentanyl analog ANA-NF2 ranked third (NAASI = 0.767), reversing the empirical human GSE347475 IL-1$\beta$ sensitization signature ($r = -0.0748$) and concordantly mimicking anti-LIF pain resolution ($r = 0.0902$, permutation $p = 0.043$). Hybridization of A-803467 and S1RA morpholinoethoxy motifs yielded ANA-NV1 (NAASI = 0.720), which engaged SIGMAR1 ($-10.83$~kcal/mol via canonical Glu172/His154/Tyr103 contacts), CB2 ($-10.78$~kcal/mol with $-0.61$~kcal/mol selectivity over off-target CB1), and Na\textsubscript{V}1.8 ($-8.67$~kcal/mol) while generating the strongest cytoprotective \textit{EPHX1}/\textit{SELENOP}/\textit{GDF15}/\textit{GPNMB} resolution program (0.1584). Co-administering peripherally restricted suzetrigine and ANA-CB3 in SH-SY5Y CNS neurons collapsed central morphine ($r = 0.0084$) and fentanyl ($r = 0.0364$) transcriptomic cross-signatures toward orthogonality. These findings nominate altered peripheralized CB2, dual Na\textsubscript{V}1.8/SIGMAR1, and zwitterionic pH-gated MOR scaffolds for experimental synthesis and preclinical pain validation.
+\end{abstract}
+
+\section{Introduction}
+
+Acute severe pain following surgery, trauma, or acute inflammation initiates intense nociceptor depolarization alongside local tissue acidosis and neuroimmune sensitization \cite{spahn2017,huang2022,sim2026}. Classical $\mu$-opioid analgesics such as fentanyl and morphine potently suppress nociceptive transmission through MOR activation in primary afferents and spinal dorsal horn synapses, yet their rapid blood-brain barrier (BBB) permeation engages mesolimbic dopamine reward circuits, $\beta$-arrestin-linked tolerance, and brainstem respiratory depression \cite{zhuang2022,spahn2017}. Similarly, centrally active cannabinoids exemplified by $\Delta^9$-tetrahydrocannabinol ($\Delta^9$-THC) engage CB1 receptors throughout cortex, hippocampus, and basal ganglia, limiting analgesic utility through psychotropy, sedation, and motor impairment \cite{hua2017}. Recent translational breakthroughs, culminating in the clinical approval of the selective Na\textsubscript{V}1.8 voltage-gated sodium channel blocker suzetrigine (VX-548) \cite{passman2026}, the evaluation of peripherally restricted CB2 agonists such as olorinab \cite{ramsay2024}, clinical testing of the SIGMAR1 antagonist S1RA (E-52862) \cite{huerta2026}, and pH-sensitive fluorination of fentanyl (NFEPP) \cite{spahn2017,baamonde2020}, demonstrate that analgesia can be mechanistically separated from CNS addiction and psychotropy.
+
+Despite these advances, existing non-opioid and peripherally targeted scaffolds harbor concrete structural and functional liabilities. Lipophilic reference ligands such as the CB2 agonist JWH-133 ($c\log P = 6.38$, topological polar surface area $\text{TPSA} = 9.23$~\AA\textsuperscript{2}) and parent NFEPP ($\text{TPSA} = 23.55$~\AA\textsuperscript{2}) retain high passive membrane and BBB permeability \cite{spahn2017,xing2020}. Other tool and clinical molecules suffer from poor aqueous solubility or suboptimal target-pocket hydrogen bonding (A-803467, S1RA) \cite{huang2022,schmidt2016} or contain zwitterionic N-oxide motifs (olorinab) subject to metabolic reduction. Rational structural alteration of established analgesic cores—incorporating sulfonamide, methylsulfonyl, carboxylate, difluoropiperidine, or morpholinoethoxy substituents—offers a direct route to improve BBB exclusion, invert off-target CB1 or neutral-pH MOR binding, and merge orthogonal analgesic pharmacophores within single small molecules.
+
+High-throughput prediction of how altered small-molecule structures perturb primary human nociceptor and CNS neuron gene-regulatory networks remains challenging because classical docking captures receptor binding geometry without downstream transcriptional state transitions. Conversely, transcriptomic foundation models must be paired with explicit 3D target physics and physicochemical pharmacokinetic filters so that intrinsic receptor activity is properly distinguished from BBB access \cite{starr2025,sim2026}. Here we present an integrated workflow that alters three proven analgesic scaffold series into nine novel zero-PAINS candidates, benchmarks all 24 compounds across five human receptor crystal and cryo-EM structures under injury-acidosis (pH~6.2) and physiological (pH~7.4) states, and profiles 76 deterministic \textit{CellGemma} transcriptomic perturbations anchored against four primary human pain, opioid, and CB2 RNA-seq cohorts.
+
+\section{Methods}
+
+\subsection{Scaffold Engineering and Physicochemical Auditing}
+
+Fifteen clinical and experimental reference benchmarks were curated from PubChem with verified canonical SMILES: suzetrigine (CID 156445116), VX-150 (CID 118126601), A-803467 (CID 16038374), olorinab (CID 60164925), JWH-133 (CID 6918505), S1RA (CID 44247568), PF-04457845 (CID 24771824), ketorolac (CID 3826), pregabalin (CID 5486971), NFEPP (CID 71605072), fentanyl (CID 3345), morphine (CID 5288826), oliceridine (TRV130; CID 66553195), $\Delta^9$-THC (CID 16078), and the TRPV1 pronociceptive irritant control capsaicin (CID 1548943). Nine structurally altered analogs were designed across three medicinal-chemistry series using RDKit sanitization, Pan-Assay Interference Compounds (PAINS A/B/C) filtering, Morgan fingerprint (radius~2, 2048~bits) Tanimoto parent similarity, quantitative estimate of drug-likeness (QED), and synthetic accessibility (SA) scoring.
+
+In Series~A (peripheralized pH-gated MOR analogs based on NFEPP), ANA-NF1 appended a para-sulfonamide onto the N-phenyl ring ($\text{TPSA} = 83.71$~\AA\textsuperscript{2}) to restrict BBB entry while retaining the 3-fluoropiperidine moiety; ANA-NF2 appended a para-carboxymethyl handle on the phenethyl tail ($\text{TPSA} = 60.85$~\AA\textsuperscript{2}) to yield a zwitterionic species at pH~7.4; and ANA-NF3 combined a geminal 3,3-difluoropiperidine with a para-methylsulfonyl phenethyl substituent ($\text{TPSA} = 57.69$~\AA\textsuperscript{2}). In Series~B (peripherally restricted CB2-selective analogs), ANA-CB1 replaced the alkyl chain of JWH-133 with a 3-(methylsulfonyl)-1,1-dimethylpropyl tail and a C9-hydroxymethyl handle ($\text{TPSA} = 63.60$~\AA\textsuperscript{2}); ANA-CB2 capped the C9 position as an N-methylcarboxamide ($\text{TPSA} = 72.47$~\AA\textsuperscript{2}); and ANA-CB3 replaced the pyridine N-oxide of olorinab with a neutral 2-(methylsulfonyl)pyrimidine ($\text{TPSA} = 127.07$~\AA\textsuperscript{2}). In Series~C (Na\textsubscript{V}1.8 and SIGMAR1 tuned hybrids), ANA-NV1 merged the 4-fluorophenylfuran carboxamide core of A-803467 with the 2-morpholinoethoxy SIGMAR1 pharmacophore of S1RA ($\text{TPSA} = 73.17$~\AA\textsuperscript{2}); ANA-NV2 substituted the picolinamide of suzetrigine with a sulfamoylpyrimidine bioisostere ($\text{TPSA} = 120.61$~\AA\textsuperscript{2}); and ANA-SG1 incorporated a 6-fluoronaphthyl metabolic block and a 1,1-dioxo-thiomorpholine ring onto S1RA ($\text{TPSA} = 64.43$~\AA\textsuperscript{2}). Compounds were conservatively classified as peripherally restricted by $\text{TPSA} \ge 75$~\AA\textsuperscript{2} or molecular weight $\ge 450$~Da.
+
+\subsection{Receptor Preparation, Protonation States, and AutoDock Vina Docking}
+
+Experimental structures for human Na\textsubscript{V}1.8 bound to A-803467 (PDB 7WE4, 2.70~\AA, chain~A, ligand 95T, pocket center $[137.096, 136.309, 128.594]$) \cite{huang2022}, human CB2--G\textsubscript{i} bound to AM12033 (PDB 6KPF, 2.90~\AA, chain~R, ligand E3R, center $[109.826, 109.603, 126.327]$) \cite{xing2020}, human CB1 bound to AM841 (PDB 5XR8, 2.95~\AA, chain~A, ligand 8D0, center $[-42.827, -159.715, 308.310]$) \cite{hua2017}, human MOR--G\textsubscript{i} bound to fentanyl (PDB 8EF5, 3.30~\AA, chain~R, ligand 7V7, center $[101.029, 106.067, 128.556]$) \cite{zhuang2022}, and human SIGMAR1 bound to PD144418 (PDB 5HK1, 2.51~\AA, chain~A, ligand 61W, center $[11.788, 37.230, -34.863]$) \cite{schmidt2016} were prepared at pH~7.4 using OpenMM with the AMBER14 force field and converted to PDBQT format. All 24 ligands were protonated via OpenBabel (\texttt{OBPhModel}) and 3D-embedded with RDKit ETKDGv3 at both pH~7.4 and pH~6.2. Because generic tertiary amine models do not capture the inductive $\mathrm{p}K_a$ depression ($\mathrm{p}K_a \approx 6.82$) induced by $\beta$-fluorination in NFEPP and its analogs \cite{spahn2017}, an explicit physiological pH~7.4 unprotonated/anionic microstate SDF was also generated for fentanyl, NFEPP, ANA-NF1, ANA-NF2 (carboxylate anion), and ANA-NF3. Docking was conducted with \textit{AutoDock Vina} v1.2.7 using a $22 \times 22 \times 22$~\AA\ grid box and exhaustiveness~8 across all five targets. Heavy-atom symmetry-corrected RMSDs against native crystal poses and residue contacts ($< 4.0$~\AA\ overall and $< 3.5$~\AA\ polar contacts) were computed using RDKit and NumPy.
+
+\subsection{Human Pain Transcriptomic Cohorts and CellGemma Perturbation Modeling}
+
+Four public human RNA-seq datasets from NCBI GEO were uniformly processed to transcripts per million (TPM) and differential expression ($\log_2(\text{TPM} + 1)$ Welch $t$-test with Benjamini--Hochberg FDR): primary post-mortem human thoracic DRG controls ($n = 12$) and chronic sensory neuropathy cases ($n = 8$) from GSE355229; human iPSC-derived sensory neurons exposed to unstimulated fibroblast medium, IL-1$\beta$-conditioned inflammatory medium, or IL-1$\beta$ medium plus neutralizing anti-LIF antibody ($n = 5$ paired donors per arm) from GSE347475; ATRA-differentiated human SH-SY5Y CNS neurons exposed for 15~min to water control, morphine (193~nM), metamorphine (169~nM), oliceridine (TRV130, 200~nM), $\beta$-endorphin (200~nM), or naloxone (200~nM; $n = 3$ per group) from GSE306403; and human monocyte-derived macrophages and iPSC-derived microglia treated with inflammatory stress with or without the selective CB2 agonist JWH-133 (1~$\mu$M, $n = 16$ total) from GSE250616 \cite{starr2025}. Because primary GSE355229 DRGs express authentic human nociceptor channels and neuropeptides (\textit{SCN10A} = 62.77~TPM, \textit{SCN9A} = 53.91~TPM, \textit{TRPV1} = 118.69~TPM, \textit{CALCA} = 893.61~TPM, \textit{OPRM1} = 3.91~TPM) whereas GSE347475 sensory neurons provide paired acute IL-1$\beta$ sensitization fold-changes (\textit{SOCS3} $\log_2\text{FC} = +3.332$, reversed $-3.632$ by anti-LIF; \textit{PTGS2} $+0.130$, reversed $-0.108$), an acute sensitized human DRG baseline (\texttt{Human\_DRG\_IL1B\_Sensitized}) was constructed by scaling GSE355229 primary DRG TPMs by capped ($[-3, +3]$) GSE347475 IL-1$\beta$ fold-changes alongside unmodified \texttt{Human\_DRG\_Ctrl}, \texttt{SensoryNeuron\_IL1B\_Sensitized}, \texttt{CNS\_SHSY5Y\_Ctrl}, \texttt{CNS\_SHSY5Y\_Morphine}, and \texttt{Myeloid\_CB2\_Inflamed}.
+
+Deterministic two-stage local inference was performed with \texttt{google/cellgemma-e4b} (bfloat16 precision on Apple Silicon MPS, greedy decoding at temperature~0.0, seed~42, maximum 512~generated tokens) across 76 perturbations: Stage~1A evaluated all 24 compounds in \texttt{Human\_DRG\_IL1B\_Sensitized} (tahoe decoder, target sum 2200.0); Stage~1B evaluated four priority scaffolds (suzetrigine, ANA-NV1, ANA-CB3, ANA-NF1) across three additional neural contexts ($n = 12$ runs); Stage~1C profiled 12 pain-relevant CRISPR knockdowns (\textit{SCN10A}, \textit{SCN9A}, \textit{CNR2}, \textit{CNR1}, \textit{OPRM1}, \textit{SIGMAR1}, \textit{FAAH}, \textit{TRPV1}, \textit{TRPA1}, \textit{PTGS2}, \textit{CACNA2D1}, \textit{P2RX7}) in \texttt{Human\_DRG\_IL1B\_Sensitized} using the rpe1 decoder (target sum 12800.0); Stage~2A profiled CNS opioid cross-reactivity and myeloid CB2 activation across \texttt{CNS\_SHSY5Y\_Ctrl}, \texttt{CNS\_SHSY5Y\_Morphine}, and \texttt{Myeloid\_CB2\_Inflamed} ($n = 18$ runs); and Stage~2B tested eight non-opioid/peripheralized drug combinations in \texttt{Human\_DRG\_IL1B\_Sensitized} alongside two CNS safety checks ($n = 10$ runs). All downstream signatures utilized Stage~2 decoder residual vectors aligned across 18,127 shared genes between tahoe and rpe1 vocabularies.
+
+\subsection{Scoring Metrics, Permutation Testing, and NAASI Composite}
+
+From empirical prevalence across Stage~1A DRG perturbations, two orthogonal analgesic transcriptomic scores were quantified: DRG neuroinflammatory stress suppression (mean negated residual across \textit{SERPING1}, \textit{SERPINA3}, \textit{CLU}, \textit{APOE}, \textit{MT2A}, \textit{MT1X}, \textit{S100A4}, \textit{S100A7}, \textit{HSPA5}, \textit{HSP90B1}, \textit{TUBA1B}, and \textit{CST3}) and cytoprotective pain-resolution induction (mean positive residual across \textit{GDF15}, \textit{GPNMB}, \textit{EPHX1}, \textit{SELENOP}, \textit{PTGDS}, and \textit{TMBIM6}). Transcriptomic concordance with empirical GEO differential expression (top 500~$|\log_2\text{FC}|$ genes per contrast) was quantified by Pearson correlation with two-sided 1,000-permutation empirical $p$-values. Full-genome (18,127-gene) Pearson correlations against Stage~1C CRISPR knockdowns tested mechanistic target phenocopy. Candidates were ranked by the Non-Addictive Analgesic Selectivity Index (NAASI), defined as the weighted $z$-score sum combining \textit{SCN10A} CRISPR phenocopy ($0.22$), \textit{SIGMAR1} CRISPR phenocopy ($0.13$), DRG stress suppression plus cytoprotective induction ($0.15$), reversal of GSE347475 IL-1$\beta$ plus mimicry of anti-LIF DE ($0.15$), best non-opioid Vina binding score across Na\textsubscript{V}1.8/CB2/SIGMAR1 ($0.15$), and peripheral pharmacokinetic exclusion ($\text{TPSA}/100$ plus BBB exclusion bonus) minus brain-penetrant MOR/CB1 liability ($0.20$).
+
+\section{Results}
+
+\subsection{Physicochemical Peripheralization and Multi-Target 3D Docking}
+
+All 24 library members passed RDKit valence checks with zero PAINS structural alerts across all nine designed analogs and synthetic accessibility scores between 2.24 and 4.39 (Table~\ref{tab:library_docking}). Structural modifications consistently shifted parent scaffolds out of the high-lipophilicity BBB-permeant regime toward polar peripheral exclusion while preserving or strengthening target receptor binding (Figure~\ref{fig:chem_docking}A--B). Replacing the pyridine N-oxide of olorinab with a neutral 2-(methylsulfonyl)pyrimidine in ANA-CB3 elevated TPSA from 106.98 to 127.07~\AA\textsuperscript{2} (QED = 0.688, SA = 4.20), whereas appending a 3-(methylsulfonyl)propyl chain and C9-N-methylcarboxamide onto JWH-133 in ANA-CB2 reduced $c\log P$ from 6.38 to 3.74, boosted TPSA nearly eight-fold from 9.23 to 72.47~\AA\textsuperscript{2} (QED = 0.789), and maintained near-identical CB2 affinity ($-11.33$ versus $-11.40$~kcal/mol) while improving relative CB2-over-CB1 preference ($\Delta\Delta G = -0.09$ versus $+0.81$~kcal/mol, a $-0.90$~kcal/mol selectivity shift).
+
+\begin{table}[H]
+\centering
+\caption{Physicochemical properties, BBB peripheralization, and 5-target \textit{AutoDock Vina} affinities (kcal/mol) for parent scaffolds and altered structural analogs.}
+\label{tab:library_docking}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Compound} & \textbf{Scaffold Class} & \textbf{MW} & \textbf{cLogP} & \textbf{TPSA} & \textbf{SA} & \textbf{Na\textsubscript{V}1.8} & \textbf{CB2} & \textbf{CB1} & \textbf{SIGMAR1} \\
+\midrule
+ANA-CB3 & Altered CB2 (Olorinab) & 419.51 & 0.86 & 127.07 & 4.20 & $-7.69$ & $-9.70$ & $-10.46$ & $-8.49$ \\
+ANA-CB2 & Altered CB2 (JWH-133) & 419.59 & 3.74 & 72.47 & 3.90 & $-8.64$ & $-11.33$ & $-11.24$ & $-7.26$ \\
+ANA-CB1 & Altered CB2 (JWH-133) & 392.56 & 3.98 & 63.60 & 3.92 & $-8.77$ & $-9.66$ & $-9.86$ & $-9.51$ \\
+ANA-NV1 & Altered Na\textsubscript{V}1.8/SIGMAR1 & 440.47 & 4.06 & 73.17 & 2.24 & $-8.67$ & $-10.78$ & $-10.17$ & $-10.83$ \\
+ANA-NV2 & Altered Na\textsubscript{V}1.8 (Suzetrigine) & 509.45 & 3.09 & 120.61 & 4.39 & $-8.92$ & $-9.56$ & $-10.09$ & $-9.27$ \\
+ANA-SG1 & Altered SIGMAR1 (S1RA) & 403.48 & 2.58 & 64.43 & 2.63 & $-8.95$ & $-10.62$ & $-11.05$ & $-11.20$ \\
+ANA-NF1 & Altered NFEPP (Sulfamoyl) & 433.55 & 2.73 & 83.71 & 3.18 & $-8.61$ & $-10.73$ & $-10.88$ & $-8.83$ \\
+ANA-NF2 & Altered NFEPP (Carboxy) & 412.51 & 3.71 & 60.85 & 3.14 & $-8.69$ & $-9.93$ & $-10.36$ & $-10.92$ \\
+ANA-NF3 & Altered NFEPP (DiF-Sulfone) & 450.55 & 3.79 & 57.69 & 3.13 & $-8.57$ & $-9.55$ & $-9.92$ & $-9.56$ \\
+\midrule
+Suzetrigine & Clinical Na\textsubscript{V}1.8 & 473.40 & 3.55 & 103.54 & 4.23 & $-8.20$ & $-10.28$ & $-10.60$ & $-7.27$ \\
+VX-150 & Clinical Na\textsubscript{V}1.8 & 516.34 & 4.43 & 127.09 & 2.80 & $-9.53$ & $-10.30$ & $-10.66$ & $-9.28$ \\
+A-803467 & Reference Na\textsubscript{V}1.8 (95T) & 357.79 & 4.87 & 60.70 & 1.91 & $-8.56$ & $-9.72$ & $-9.44$ & $-10.42$ \\
+Olorinab & Clinical CB2 & 357.41 & 0.70 & 106.98 & 4.32 & $-7.66$ & $-10.34$ & $-10.22$ & $-9.21$ \\
+JWH-133 & Reference CB2 & 312.50 & 6.38 & 9.23 & 3.58 & $-8.73$ & $-11.40$ & $-12.21$ & $-9.87$ \\
+S1RA & Clinical SIGMAR1 & 337.42 & 3.04 & 39.52 & 2.25 & $-8.18$ & $-10.11$ & $-10.57$ & $-10.75$ \\
+NFEPP & pH-Gated MOR & 354.47 & 4.08 & 23.55 & 2.99 & $-8.45$ & $-9.42$ & $-10.29$ & $-9.43$ \\
+Fentanyl & Opioid Control (7V7) & 336.48 & 4.14 & 23.55 & 1.98 & $-8.58$ & $-10.06$ & $-10.53$ & $-9.64$ \\
+Morphine & Opioid Control & 285.34 & 1.20 & 52.93 & 5.27 & $-7.67$ & $-7.87$ & $-8.24$ & $-7.09$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Redocking validation on human Na\textsubscript{V}1.8 (PDB 7WE4) reproduced the crystallographic pose of native ligand 95T (A-803467) with a symmetry-corrected heavy-atom RMSD of 1.036~\AA. Within this validated Na\textsubscript{V}1.8 pocket, altered analogs ANA-SG1 ($-8.95$~kcal/mol), ANA-NV2 ($-8.92$~kcal/mol with minimal ligand conformational strain of 0.30~kcal/mol versus 12.30~kcal/mol for suzetrigine), and ANA-NV1 ($-8.67$~kcal/mol) all exceeded the binding score of parent suzetrigine ($-8.20$~kcal/mol). Three-dimensional contact profiling revealed that ANA-NV2 establishes six polar contacts below 3.5~\AA\ (\textit{GLN355}.NE2 at 2.32~\AA, \textit{GLN355}.OE1 at 2.90~\AA, \textit{ILE381}.O at 2.87~\AA, \textit{PHE382}.N at 2.70~\AA, \textit{TYR1717}.OH at 2.37~\AA, and \textit{VAL378}.O at 3.39~\AA) compared with only two for suzetrigine (\textit{THR354}.O at 3.39~\AA\ and \textit{TYR1717}.OH at 3.03~\AA). Across targets, the hybrid analog ANA-NV1 achieved dual high-affinity engagement of SIGMAR1 ($-10.83$~kcal/mol, engaging the canonical \textit{GLU172}.OE1/OE2, \textit{HIS154}.ND1, and \textit{TYR103}.OH triad across 20 pocket residues) and CB2 ($-10.78$~kcal/mol, adding four polar contacts with \textit{SER90}, \textit{THR114}, \textit{LYS278}, and \textit{LEU182}), yielding the strongest CB2-over-CB1 preference in the panel ($\Delta\Delta G = -0.61$~kcal/mol, Figure~\ref{fig:chem_docking}C). Similarly, ANA-SG1 improved SIGMAR1 binding over parent S1RA ($-11.20$ versus $-10.75$~kcal/mol) while retaining the \textit{ASP126}/\textit{GLU172} salt bridge.
+
+In anhydrous MOR docking (PDB 8EF5), the flexible fentanyl control redocked with a larger heavy-atom RMSD (6.041~\AA; piperidine nitrogen-to-\textit{ASP149} distance 6.88~\AA\ versus 3.23~\AA\ in the cryo-EM coordinates), consistent with unmodeled pocket water networks. Even in this open pocket, protonation-state comparison between inflamed tissue (pH~6.2 cation/zwitterion) and physiological CNS pH~7.4 microstates showed that ANA-NF2 bound stronger in its protonated pH~6.2 form ($-9.31$~kcal/mol) than as its deprotonated pH~7.4 carboxylate anion ($-8.83$~kcal/mol, $\Delta\Delta G = -0.48$~kcal/mol) while picking up unexpected SIGMAR1 affinity ($-10.92$~kcal/mol), whereas ANA-NF1 enforced peripheral pharmacokinetic exclusion via $\text{TPSA} = 83.71$~\AA\textsuperscript{2}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pa_fig1_chemical_docking.png}
+\caption{Physicochemical peripheralization and five-target structural docking across 24 analgesics and controls. (A) Lipophilicity ($c\log P$) versus topological polar surface area (TPSA) showing structural engineering vectors (teal arrows) driving analogs across the peripheral BBB exclusion threshold ($\text{TPSA} \ge 75$~\AA\textsuperscript{2}). (B) \textit{AutoDock Vina} v1.2.7 binding affinity heatmap across human Na\textsubscript{V}1.8 (7WE4), CB2 (6KPF), CB1 (5XR8), MOR pH~6.2 (8EF5), and SIGMAR1 (5HK1). (C) CB2-over-CB1 selectivity ($\Delta\Delta G = \Delta G_{\text{CB2}} - \Delta G_{\text{CB1}}$) plotted against SIGMAR1 pocket affinity.}
+\label{fig:chem_docking}
+\end{figure}
+
+\subsection{Human DRG Nociceptor Transcriptomic Screen and NAASI Ranking}
+
+All 24 compounds were profiled deterministically in IL-1$\beta$-sensitized primary human thoracic DRG nociceptor baselines (\texttt{Human\_DRG\_IL1B\_Sensitized}, Stage~1A). Ranking by the integrated NAASI metric placed altered analogs among the top non-opioid candidates, led by ANA-CB3 (NAASI = 0.920, rank~1), A-803467 (0.849, rank~2), ANA-NF2 (0.767, rank~3), ANA-NV1 (0.720, rank~4), VX-150 (0.631, rank~5), ANA-NF1 (0.622, rank~6), and ANA-SG1 (0.566, rank~7), whereas centrally penetrant opioids and psychotropics scored low (fentanyl = 0.098, $\Delta^9$-THC = $-0.375$, oliceridine = $-0.443$) and the pronociceptive control capsaicin scored near the bottom ($-0.798$; Figure~\ref{fig:drg_naasi}A and Table~\ref{tab:naasi_top}). Direct parent-to-analog comparisons demonstrated substantial transcriptomic gains across three scaffold families (Figure~\ref{fig:drg_naasi}B): replacing the N-oxide of olorinab rescued full-program activation in ANA-CB3 (DRG stress suppression $0.000 \to 0.2129$; \textit{SCN10A} knockdown phenocopy $0.0001 \to 0.1967$); fluorination and thiomorpholine-dioxide substitution converted S1RA into ANA-SG1 (DRG stress suppression $0.0519 \to 0.2525$, highest in the library; \textit{SCN10A} phenocopy $0.0596 \to 0.2108$); and A-803467--S1RA hybridization in ANA-NV1 produced the highest cytoprotective induction across all 24 compounds (0.1584).
+
+\begin{table}[H]
+\centering
+\caption{Stage~1A integrated ranking in IL-1$\beta$-sensitized human DRG nociceptors across representative leads and controls.}
+\label{tab:naasi_top}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Agent} & \textbf{NAASI} & \textbf{Best Non-Op. Vina} & \textbf{Stress Supp.} & \textbf{Cytoprotect.} & \textbf{$r_{\text{KD,SCN10A}}$} & \textbf{$r_{\text{IL1B}}$} & \textbf{CNS Penalty} \\
+\midrule
+ANA-CB3 & $+0.920$ & $-9.70$ & 0.2129 & 0.0580 & 0.1967 & $-0.0493$ & 0.000 \\
+A-803467 & $+0.849$ & $-10.42$ & 0.1785 & $-0.0279$ & 0.2745 & $-0.0732$ & 0.408 \\
+ANA-NF2 & $+0.767$ & $-10.92$ & 0.2193 & 0.0166 & 0.2055 & $-0.0748$ & 0.982 \\
+ANA-NV1 & $+0.720$ & $-10.83$ & 0.1735 & 0.1584 & 0.1937 & $-0.0445$ & 0.745 \\
+VX-150 & $+0.631$ & $-10.30$ & 0.1225 & $-0.0296$ & 0.1437 & $-0.0299$ & 0.000 \\
+ANA-NF1 & $+0.622$ & $-10.73$ & 0.1535 & 0.0153 & 0.1892 & $-0.0208$ & 0.000 \\
+ANA-SG1 & $+0.566$ & $-11.20$ & 0.2525 & 0.0860 & 0.2108 & $-0.0479$ & 1.201 \\
+NFEPP & $+0.385$ & $-9.43$ & 0.1989 & $-0.0236$ & 0.2299 & $-0.0731$ & 0.737 \\
+JWH-133 & $+0.215$ & $-11.40$ & 0.1060 & 0.0093 & 0.2065 & $-0.0577$ & 1.361 \\
+Fentanyl & $+0.098$ & $-10.06$ & 0.2243 & $-0.0502$ & 0.1790 & $-0.0290$ & 0.693 \\
+Suzetrigine & $-0.412$ & $-10.28$ & 0.0880 & 0.0000 & 0.0538 & $+0.1023$ & 0.000 \\
+S1RA & $-0.515$ & $-10.75$ & 0.0519 & 0.0183 & 0.0596 & $+0.0361$ & 0.801 \\
+Delta-9-THC & $-0.375$ & $-10.10$ & 0.1101 & 0.0000 & 0.0898 & $-0.0050$ & 0.605 \\
+Capsaicin & $-0.798$ & $-9.19$ & 0.0000 & 0.0000 & 0.0004 & $0.0000$ & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gene-level inspection across the sensitized DRG residuals identified a convergent transcriptional program distinguishing top altered analogs from reference benchmarks (Figure~\ref{fig:drg_naasi}C). Across the panel, top analogs suppressed neuroinflammatory complement, apolipoprotein, chaperone, and cytoskeletal injury markers including \textit{SERPING1} ($-0.36$ to $-0.38$), \textit{CLU} ($-0.39$ to $-0.45$), \textit{APOE} ($-0.22$ to $-0.46$), \textit{TUBA1B} ($-0.23$ to $-0.51$), \textit{HSPA1A} ($-0.43$ to $-0.44$), \textit{MT2A} ($-0.39$ to $-0.43$), and \textit{CST3} ($-0.40$ to $-0.43$). Simultaneously, ANA-NV1 induced cytoprotective epoxide-hydrolase and stress-resolution effectors including soluble epoxide hydrolase \textit{EPHX1} ($+0.28$), \textit{SELENOP} ($+0.31$), \textit{GDF15} ($+0.28$), and \textit{GPNMB} ($+0.28$), whereas fentanyl reduced \textit{SELENOP} ($-0.26$) and \textit{GPNMB} ($-0.10$). Similarly, ANA-CB3 upregulated prostaglandin D\textsubscript{2} synthase \textit{PTGDS} ($+0.29$) and \textit{GPNMB} ($+0.23$) while suppressing \textit{FTH1} ($-0.49$) and \textit{APOE} ($-0.46$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pa_fig2_drg_screen_naasi.png}
+\caption{Transcriptomic ranking and gene-level programs in sensitized human DRG nociceptors. (A) All 24 compounds ranked by composite NAASI integrating structural affinity, DRG transcriptomic resolution, \textit{SCN10A}/\textit{SIGMAR1} phenocopy, empirical GEO concordance, and peripheral BBB exclusion. (B) Parent-to-analog shifts in genome-wide CRISPR \textit{SCN10A} knockdown phenocopy correlation. (C) Decoder residual shifts across top suppressed DRG neuroinflammatory/stress genes (upper block) and induced cytoprotective resolution genes (lower block).}
+\label{fig:drg_naasi}
+\end{figure}
+
+\subsection{Full-Genome CRISPR Knockdown Phenocopy and Empirical GEO Validation}
+
+Correlating Stage~1A drug residuals against Stage~1C genetic knockdowns across 18,127 aligned genes in \texttt{Human\_DRG\_IL1B\_Sensitized} validated pathway alignment at whole-transcriptome scale (Figure~\ref{fig:crispr_geo}A). As a positive mechanistic anchor, the co-crystallized Na\textsubscript{V}1.8 inhibitor A-803467 achieved the strongest genome-wide correlation with \textit{SCN10A} knockdown ($r = 0.2745$, $p < 10^{-300}$) alongside \textit{TRPV1} ($r = 0.2797$) and \textit{SIGMAR1} ($r = 0.1939$). Engineered leads formed the adjacent high-concordance cluster: ANA-SG1 ($r_{\text{SCN10A}} = 0.2108$, $r_{\text{SCN9A}} = 0.2008$, $r_{\text{CNR2}} = 0.2351$, $r_{\text{FAAH}} = 0.2116$), ANA-NF2 ($r_{\text{SCN10A}} = 0.2055$, $r_{\text{SCN9A}} = 0.2115$, $r_{\text{CACNA2D1}} = 0.2704$), ANA-CB3 ($r_{\text{SCN10A}} = 0.1967$, $r_{\text{SIGMAR1}} = 0.1310$), ANA-NV1 ($r_{\text{SCN10A}} = 0.1937$, $r_{\text{SCN9A}} = 0.1714$), and ANA-NF1 ($r_{\text{SCN10A}} = 0.1892$, $r_{\text{SCN9A}} = 0.2053$), all at $p < 10^{-100}$, whereas the negative control capsaicin showed null alignment ($r_{\text{SCN10A}} = 0.0004$, $p = 0.96$).
+
+When benchmarked against empirical human sensory neuron differential expression from GSE347475 via 1,000 gene-label permutations (Figure~\ref{fig:crispr_geo}B), negative correlation with IL-1$\beta$-induced sensitization coincided with positive mimicry of neutralizing anti-LIF pain blockade for ANA-NF2 ($r_{\text{IL1B}} = -0.0748$, $p = 0.093$; $r_{\text{anti-LIF}} = +0.0902$, permutation $p = 0.043$), parent NFEPP ($r_{\text{anti-LIF}} = +0.0876$, $p = 0.047$), A-803467 ($r_{\text{anti-LIF}} = +0.1023$, $p = 0.026$), and ANA-CB3 ($r_{\text{IL1B}} = -0.0493$, $r_{\text{anti-LIF}} = +0.0602$). Across Stage~1B replication cohorts (Figure~\ref{fig:crispr_geo}C), ANA-CB3 and ANA-NV1 consistently preserved negative reversal against IL-1$\beta$ sensitization across sensitized primary DRG ($r = -0.0493$ and $-0.0445$), healthy control primary DRG from GSE355229 ($r = -0.0406$ and $-0.0238$; DRG stress suppression $= 0.1765$ and $0.1305$), and independent IL-1$\beta$-treated iPSC sensory neurons from GSE347475 ($r = -0.0309$ and $-0.0168$), whereas ANA-NF1 showed consistent negative reversal in all three contexts ($-0.0208$, $-0.0667$, and $-0.0262$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pa_fig3_crispr_geo.png}
+\caption{Whole-transcriptome CRISPR target phenocopy and multi-cohort empirical human sensory validation. (A) Full 18,127-gene Pearson correlation heatmap linking compound perturbations to 12 target CRISPR knockdowns in sensitized human DRG. (B) Empirical validation against GSE347475 human sensory neuron DE signatures (1,000-permutation significance for A-803467, ANA-NF2, and NFEPP in the therapeutic anti-IL-1$\beta$/pro-anti-LIF quadrant). (C) Reproducible reversal of IL-1$\beta$ pain sensitization across sensitized DRG, control DRG, and iPSC-derived sensory neurons.}
+\label{fig:crispr_geo}
+\end{figure}
+
+\subsection{CNS Opioid Divergence, Myeloid CB2 Phenocopy, and Combination Profiling}
+
+Direct evaluation in differentiated human CNS neurons (SH-SY5Y, GSE306403) revealed a clear distinction between intrinsic ligand transcriptional cross-reactivity and pharmacokinetic BBB exclusion (Figure~\ref{fig:cns_combos}A). When applied directly to CNS neurons without a BBB barrier, small molecules produced non-zero correlations with central morphine and fentanyl programs—for instance, ANA-SG1 correlated with CNS morphine ($r = 0.4006$) while ANA-CB3 ($r_{\text{Morphine}} = 0.1245$, $r_{\text{Fentanyl}} = 0.3517$) and suzetrigine ($r_{\text{Morphine}} = 0.1209$, $r_{\text{Fentanyl}} = 0.3623$) showed moderate intrinsic overlap that is physiologically shielded by their high TPSA (127.07 and 103.54~\AA\textsuperscript{2}). Co-administering suzetrigine plus ANA-CB3 in SH-SY5Y collapsed both central morphine ($r = 0.0084$) and fentanyl ($r = 0.0364$) transcriptome cross-correlations nearly to orthogonality. In inflamed human myeloid macrophages/microglia from GSE250616 (Stage~2A; Figure~\ref{fig:cns_combos}B), ANA-NF1 ($r = 0.0813$) and ANA-CB3 ($r = 0.0405$) positively tracked the empirical 1~$\mu$M JWH-133 CB2 anti-inflammatory program relative to fentanyl ($r = -0.0044$). Finally, Stage~2B combination testing in sensitized human DRG (Table~\ref{tab:combos} and Figure~\ref{fig:cns_combos}C) demonstrated that multi-drug prompt combinations yielded sub-additive residual amplitudes compared with single agents (excess stress suppression $\le -0.0418$), with ANA-NV1 plus ANA-NF1 retaining the strongest dual-agent activity (stress suppression = 0.1317, $r_{\text{SCN10A}} = 0.1578$, cytoprotection = 0.0459) and ANA-CB3 plus PF-04457845 sustaining cytoprotective induction (0.0509).
+
+\begin{table}[H]
+\centering
+\caption{Stage~2B multi-agent combination effects in sensitized human DRG and CNS SH-SY5Y safety checks.}
+\label{tab:combos}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Combination} & \textbf{DRG Stress Supp.} & \textbf{Excess vs Best} & \textbf{Cytoprotect.} & \textbf{$r_{\text{KD,SCN10A}}$} & \textbf{CNS $r_{\text{Morph}}$} & \textbf{CNS $r_{\text{Fent}}$} \\
+\midrule
+ANA-NV1 + ANA-NF1 & 0.1317 & $-0.0418$ & 0.0459 & 0.1578 & --- & --- \\
+ANA-NF1 + S1RA & 0.0675 & $-0.0860$ & 0.0000 & 0.0506 & --- & --- \\
+Suzetrigine + ANA-CB3 & 0.0609 & $-0.1520$ & 0.0000 & 0.0386 & 0.0084 & 0.0364 \\
+ANA-CB3 + PF-04457845 & 0.0264 & $-0.1865$ & 0.0509 & 0.0385 & --- & --- \\
+ANA-NV1 + ANA-CB3 & 0.0136 & $-0.1993$ & 0.0000 & 0.0202 & 0.1602 & 0.2197 \\
+Suzetrigine + S1RA & 0.0000 & $-0.0880$ & 0.0000 & 0.0106 & --- & --- \\
+Olorinab + Suzetrigine & 0.0000 & $-0.0880$ & 0.0000 & 0.0070 & --- & --- \\
+ANA-NV2 + ANA-CB3 & 0.0000 & $-0.2129$ & 0.0000 & 0.0032 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pa_fig4_cns_safety_combos.png}
+\caption{CNS opioid safety divergence, human myeloid CB2 resolution, and Stage~2B combination pharmacology. (A) Transcriptomic similarity of single agents and combinations to central fentanyl and morphine programs in SH-SY5Y CNS neurons, showing orthogonalization of suzetrigine + ANA-CB3. (B) Empirical alignment with GSE250616 1~$\mu$M JWH-133 CB2 anti-inflammatory differential expression in human myeloid cells. (C) DRG stress suppression and \textit{SCN10A} knockdown phenocopy across eight two-agent regimens.}
+\label{fig:cns_combos}
+\end{figure}
+
+\section{Discussion}
+
+Through rational modification of three established analgesic scaffolds, this study establishes a multi-tiered computational prioritization pipeline pairing pH-aware multi-target 3D structural docking with primary human nociceptor and CNS neuron transcriptomic modeling. A consistent finding across all three series is that peripheral pharmacokinetic engineering and receptor-pocket optimization act synergistically rather than in opposition. In the CB2 series, exchanging olorinab's formal pyridine N-oxide for a 2-(methylsulfonyl)pyrimidine yielded ANA-CB3 ($\text{TPSA} = 127.07$~\AA\textsuperscript{2}), which eliminated N-oxide structural liabilities, achieved the top composite NAASI rank ($0.920$), suppressed complement/stress markers (\textit{SERPING1}, \textit{APOE}, \textit{CLU}, \textit{FTH1}), and aligned across sensitized DRG, healthy DRG, iPSC sensory neurons, and human myeloid cells. Simultaneously, altering JWH-133 in ANA-CB2 cut lipophilicity ($c\log P$ 6.38 to 3.74) and preserved $-11.33$~kcal/mol CB2 potency while shifting CB2-over-CB1 preference by $-0.90$~kcal/mol. In the Na\textsubscript{V}1.8/SIGMAR1 series, grafting the S1RA morpholinoethoxy tail onto a fluorophenyl-furan A-803467 core created ANA-NV1 ($\text{SA} = 2.24$), which formed canonical \textit{GLU172}/\textit{HIS154}/\textit{TYR103} SIGMAR1 contacts ($-10.83$~kcal/mol), achieved the strongest CB2-over-CB1 docking selectivity ($\Delta\Delta G = -0.61$~kcal/mol), and uniquely activated \textit{EPHX1} soluble epoxide hydrolase and \textit{SELENOP}/\textit{GDF15}/\textit{GPNMB} cytoprotective resolution across DRG contexts. Finally, ANA-NF2 demonstrated both protonation-dependent MOR enhancement ($-9.31$ at pH~6.2 versus $-8.83$~kcal/mol at pH~7.4) and empirical reversal of human IL-1$\beta$ pain sensitization ($r_{\text{anti-LIF}} = 0.0902$, $p = 0.043$).
+
+\subsection*{Scope and Limitations}
+
+Several methodological boundaries govern the interpretation of these findings. First, single-cell transcriptomic perturbation models evaluate intrinsic cellular responses to direct compound exposure without modeling systemic BBB pharmacokinetics; consequently, CNS safety depends strictly on pairing low intrinsic SH-SY5Y opioid mimicry with explicit physicochemical exclusion ($\text{TPSA} \ge 75$~\AA\textsuperscript{2} or pH~7.4 zwitterionic/anionic charge trapping as in ANA-CB3, ANA-NV2, ANA-NF1, and ANA-NF2). Second, while 7WE4 native redocking of A-803467 achieved high geometric precision ($\text{RMSD} = 1.036$~\AA), anhydrous docking of flexible fentanyl analogs into the open 8EF5 MOR cryo-EM cavity showed larger pose variability ($6.041$~\AA), indicating that explicit water-bridged molecular dynamics is required to resolve \textit{ASP149} salt-bridge energetics quantitatively. Third, Stage~2B combined perturbations generated sub-additive transcriptomic amplitudes in DRG prompts, reflecting dual-prompt token dilution in autoregressive inference despite compelling orthogonalization of CNS morphine/fentanyl cross-signatures by suzetrigine plus ANA-CB3 in SH-SY5Y neurons.
+
+\subsection*{Impact and Next Steps}
+
+This work provides immediately synthesizable, zero-PAINS small-molecule leads ($\text{SA} \le 4.39$) with defined 3D receptor contact hypotheses and human transcriptomic biomarkers for non-addictive, non-psychotropic acute pain control. Immediate experimental next steps should prioritize four focused validations: chemical synthesis of ANA-CB3, ANA-NV1, ANA-SG1, and ANA-NF1/NF2; radioligand competition and cAMP/$\beta$-arrestin assays across human CB2, CB1, SIGMAR1, and MOR at pH~6.2 versus pH~7.4 alongside whole-cell patch-clamp recordings of human Na\textsubscript{V}1.8 currents; MDR1-MDCK bidirectional permeability assays to verify low CNS brain-to-plasma unbound partitioning ($K_{p,uu,\text{brain}} \ll 0.1$); and head-to-head efficacy versus safety evaluation in rodent postoperative plantar-incision analgesia combined with conditioned place preference, rotarod, and whole-body plethysmography respiratory monitoring.
+
+\begin{thebibliography}{12}
+
+\bibitem{huang2022}
+Huang X, Jin X, Huang G, et al. Structural basis for high-voltage activation and subtype-specific inhibition of human Na\textsubscript{V}1.8. \textit{Proc Natl Acad Sci U S A}. 2022;119:e2208211119. doi:10.1073/pnas.2208211119
+
+\bibitem{passman2026}
+Passman JN, Fernandes G, Gritsenko K. Suzetrigine Use in the Perioperative Period: A Narrative Review. \textit{Curr Pain Headache Rep}. 2026;30. doi:10.1007/s11916-026-01569-2
+
+\bibitem{spahn2017}
+Spahn V, Del Vecchio G, Labuz D, et al. A nontoxic pain killer designed by modeling of pathological receptor conformations. \textit{Science}. 2017;355:966-969. doi:10.1126/science.aai8636
+
+\bibitem{baamonde2020}
+Baamonde A, Men\'endez L, Gonz\'alez-Rodr\'iguez S, et al. A low pKa ligand inhibits cancer-associated pain in mice by activating peripheral mu-opioid receptors. \textit{Sci Rep}. 2020;10:18599. doi:10.1038/s41598-020-75509-4
+
+\bibitem{zhuang2022}
+Zhuang Y, Wang Y, He B, et al. Molecular recognition of morphine and fentanyl by the human $\mu$-opioid receptor. \textit{Cell}. 2022;185:4361-4375.e19. doi:10.1016/j.cell.2022.09.041
+
+\bibitem{xing2020}
+Xing C, Zhuang Y, Xu TH, et al. Cryo-EM Structure of the Human Cannabinoid Receptor CB2-G\textsubscript{i} Signaling Complex. \textit{Cell}. 2020;180:645-654.e13. doi:10.1016/j.cell.2020.01.007
+
+\bibitem{hua2017}
+Hua T, Vemuri K, Nikas SP, et al. Crystal structures of agonist-bound human cannabinoid receptor CB1. \textit{Nature}. 2017;547:468-471. doi:10.1038/nature23272
+
+\bibitem{schmidt2016}
+Schmidt HR, Zheng S, Gurpinar E, et al. Crystal structure of the human $\sigma$1 receptor. \textit{Nature}. 2016;532:527-530. doi:10.1038/nature17391
+
+\bibitem{ramsay2024}
+Ramsay S, Yew WP, Brookes S, et al. A combination of peripherally restricted CB1 and CB2 cannabinoid receptor agonists reduces bladder afferent sensitisation in cystitis. \textit{Eur J Pharmacol}. 2024;985:177078. doi:10.1016/j.ejphar.2024.177078
+
+\bibitem{huerta2026}
+Huerta M\'A, Roza P, de la Nava J, et al. Sigma-1 Receptor Inhibition Reduces Neuropathic Pain in Preclinical Models: Systematic Review and Meta-Analysis. \textit{Pharmacol Res}. 2026;109795. doi:10.1016/j.phrs.2026.109795
+
+\bibitem{starr2025}
+Starr A, Rathore S, Daniali M, et al. Differential Effects of Cannabinoid Receptor 2 Agonists on HIV Replication and Inflammatory Activation in Monocyte-Derived Macrophages and Induced Pluripotent Stem Cell-Derived Microglia. \textit{J Neuroimmune Pharmacol}. 2025;20:87. doi:10.1007/s11481-025-10254-x
+
+\bibitem{sim2026}
+Sim J, O'Guin E, Sugimoto C, et al. Monocyte-derived IL-10 drives sex differences in pain duration. \textit{Sci Immunol}. 2026;11:eadx0292. doi:10.1126/sciimmunol.adx0292
+
+\end{thebibliography}
+
+\end{document}

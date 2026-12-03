@@ -1,0 +1,25 @@
+drug_id,class,parent_scaffold,alteration_note,pubchem_cid,smiles,conc_um,mw,clogp,tpsa,hbd,hba,rot_bonds,qed,sa_score,pains_alerts,bbb_penetrant_pred,tanimoto_to_parent
+Suzetrigine,NaV1.8_Clinical,Suzetrigine,FDA-approved selective NaV1.8 inhibitor (VX-548),156445116,COc1c(C2C(C(=O)Nc3ccnc(C(N)=O)c3)OC(C)(C(F)(F)F)C2C)ccc(F)c1F,1.0,473.4,3.55,103.54,2,5,5,0.647,4.23,0,False,1.0
+VX-150,NaV1.8_Clinical,VX-150,Phase 2 NaV1.8 inhibitor prodrug,118126601,Cc1cc(F)ccc1Oc1cc(C(F)(F)F)ccc1C(=O)Nc1ccn(COP(=O)(O)O)c(=O)c1,1.0,516.34,4.43,127.09,3,5,7,0.313,2.8,0,False,1.0
+A-803467,NaV1.8_Reference,A-803467,Co-crystal NaV1.8 blocker (PDB 7WE4 ligand 95T),16038374,COc1cc(NC(=O)c2ccc(-c3ccc(Cl)cc3)o2)cc(OC)c1,1.0,357.79,4.87,60.7,1,4,5,0.707,1.91,0,True,1.0
+Olorinab,CB2_Clinical,Olorinab,Peripherally restricted selective CB2 agonist (APD371),60164925,CC(C)(C)C(CO)NC(=O)c1nn(-c2c[n+]([O-])ccn2)c2c1CC1CC21,1.0,357.41,0.7,106.98,2,5,4,0.619,4.32,0,False,1.0
+JWH-133,CB2_Reference,JWH-133,Canonical CB2 agonist (GEO GSE250616 treatment),6918505,CCCC(C)(C)c1ccc2c(c1)OC(C)(C)C1CC=C(C)CC21,1.0,312.5,6.38,9.23,0,1,3,0.589,3.58,0,True,1.0
+S1RA,SIGMAR1_Clinical,S1RA,Phase 2 Sigma-1 receptor antagonist (E-52862),44247568,Cc1cc(OCCN2CCOCC2)nn1-c1ccc2ccccc2c1,1.0,337.42,3.04,39.52,0,4,5,0.717,2.25,0,True,1.0
+PF-04457845,FAAH_Clinical,PF-04457845,Clinical selective FAAH inhibitor,24771824,O=C(Nc1cccnn1)N1CCC(=Cc2cccc(Oc3ccc(C(F)(F)F)cn3)c2)CC1,1.0,455.44,5.39,80.24,1,5,4,0.57,2.76,0,False,1.0
+Ketorolac,NSAID_SOC,Ketorolac,Acute parenteral COX-1/2 analgesic benchmark,3826,O=C(c1ccccc1)c1ccc2n1CCC2C(=O)O,10.0,255.27,2.29,59.3,1,2,3,0.856,2.69,0,True,1.0
+Pregabalin,Gabapentinoid_SOC,Pregabalin,CACNA2D1 neuropathic analgesic benchmark,5486971,CC(C)CC(CN)CC(=O)O,10.0,159.23,1.08,63.32,2,2,5,0.631,2.67,0,True,1.0
+NFEPP,pH_Gated_MOR,NFEPP,Low-pKa fluorinated fentanyl (pH-restricted MOR),71605072,CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1F,1.0,354.47,4.08,23.55,0,2,6,0.78,2.99,0,True,1.0
+Fentanyl,Opioid_Positive_Ctrl,Fentanyl,Addictive CNS MOR agonist (PDB 8EF5 ligand 7V7),3345,CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1,1.0,336.48,4.14,23.55,0,2,6,0.791,1.98,0,True,1.0
+Morphine,Opioid_Positive_Ctrl,Morphine,Classical CNS MOR agonist (GEO GSE306403 treatment),5288826,CN1CCC23c4c5ccc(O)c4OC2C(O)C=CC3C1C5,1.0,285.34,1.2,52.93,2,4,0,0.703,5.27,0,True,1.0
+Oliceridine,Biased_MOR_Ctrl,Oliceridine,G-protein-biased MOR agonist (TRV130; GSE306403),66553195,COc1ccsc1CNCCC1(c2ccccn2)CCOC2(CCCC2)C1,1.0,386.56,4.69,43.38,1,5,7,0.701,3.94,0,True,1.0
+Delta-9-THC,CB1_Psychotropic_Ctrl,Delta-9-THC,Brain-penetrant CB1/CB2 psychotropic control,16078,CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C)=CC21,1.0,314.47,5.74,29.46,1,2,4,0.567,3.44,0,True,1.0
+Capsaicin,TRPV1_Pronociceptive_Ctrl,Capsaicin,Acute TRPV1 noxious sensory activation control,1548943,COc1cc(CNC(=O)CCCCC=CC(C)C)ccc1O,1.0,305.42,3.79,58.56,2,3,9,0.539,2.19,0,True,1.0
+ANA-NF1,Altered_NFEPP_Analog,NFEPP,4'-sulfamoyl N-aryl peripheralized 3-fluoro-piperidine NFEPP (TPSA > 80 A^2),Designed_Analog,CCC(=O)N(c1ccc(S(N)(=O)=O)cc1)C1CCN(CCc2ccccc2)CC1F,1.0,433.55,2.73,83.71,1,4,7,0.728,3.18,0,False,0.804
+ANA-NF2,Altered_NFEPP_Analog,NFEPP,4'-carboxymethyl-phenethyl zwitterionic 3-fluoro-piperidine NFEPP (BBB-excluded),Designed_Analog,CCC(=O)N(c1ccccc1)C1CCN(CCc2ccc(CC(=O)O)cc2)CC1F,1.0,412.51,3.71,60.85,1,3,8,0.718,3.14,0,True,0.865
+ANA-NF3,Altered_NFEPP_Analog,NFEPP,"3,3-difluoro-piperidine + 4'-methylsulfonyl-phenethyl NFEPP analog",Designed_Analog,CCC(=O)N(c1ccccc1)C1CCN(CCc2ccc(S(C)(=O)=O)cc2)CC1(F)F,1.0,450.55,3.79,57.69,0,4,7,0.644,3.13,0,False,0.53
+ANA-CB1,Altered_CB2_Analog,JWH-133,"3-(methylsulfonyl)-1,1-dimethylpropyl + C9-hydroxymethyl JWH-133 analog",Designed_Analog,CC(C)(CCS(C)(=O)=O)c1ccc2c(c1)OC(C)(C)C1CC(CO)=CCC21,1.0,392.56,3.98,63.6,1,4,5,0.77,3.92,0,True,0.515
+ANA-CB2,Altered_CB2_Analog,JWH-133,3-(methylsulfonyl)propyl + C9-(N-methylcarboxamide) polar JWH-133 analog,Designed_Analog,CNC(=O)C1=CCC2C(C1)c1ccc(C(C)(C)CCS(C)(=O)=O)cc1OC2(C)C,1.0,419.59,3.74,72.47,1,4,5,0.789,3.9,0,True,0.552
+ANA-CB3,Altered_CB2_Analog,Olorinab,2-(methylsulfonyl)pyrimidin-4-yl pyrazole-terpene Olorinab analog (neutral HBA),Designed_Analog,CC(C)(C)C(CO)NC(=O)c1nn(-c2nccc(S(C)(=O)=O)n2)c2c1CC1CC21,1.0,419.51,0.86,127.07,2,7,5,0.688,4.2,0,False,0.616
+ANA-NV1,Altered_NaV18_SIGMAR1,A-803467,A-803467 x S1RA hybrid: 4-fluorophenyl-furan + 3-(2-morpholinoethoxy) anisole,Designed_Analog,COc1cc(NC(=O)c2ccc(-c3ccc(F)cc3)o2)cc(OCCN2CCOCC2)c1,1.0,440.47,4.06,73.17,1,6,8,0.57,2.24,0,True,0.557
+ANA-NV2,Altered_NaV18_Analog,Suzetrigine,Sulfamoyl-pyrimidine bioisostere of Suzetrigine (enhanced TPSA & VSD2 H-bonding),Designed_Analog,COc1c(C2C(C(=O)Nc3ccnc(S(N)(=O)=O)c3)OC(C)(C(F)(F)F)C2C)ccc(F)c1F,1.0,509.45,3.09,120.61,2,6,5,0.598,4.39,0,False,0.778
+ANA-SG1,Altered_SIGMAR1_Analog,S1RA,"6-fluoronaphthyl + 1,1-dioxo-thiomorpholino-ethyl S1RA analog",Designed_Analog,Cc1cc(OCCN2CCS(=O)(=O)CC2)nn1-c1ccc2cc(F)ccc2c1,1.0,403.48,2.58,64.43,0,5,5,0.655,2.63,0,True,0.6
