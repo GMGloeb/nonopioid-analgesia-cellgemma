@@ -1,6 +1,6 @@
 # Structure-Altered Non-Psychotropic, Non-Addictive Analgesic Discovery
 
-Standalone computational drug-design study integrating structure-based scaffold alteration, pH-aware five-target molecular docking (`AutoDock Vina v1.2.7`), four human pain/opioid/CB2 RNA-seq cohorts (NCBI GEO), and 76 deterministic local `google/cellgemma-e4b` transcriptomic perturbation experiments.
+Computational drug-design study integrating structure-based scaffold alteration, pH-aware five-target molecular docking (`AutoDock Vina v1.2.7`), four human pain/opioid/CB2 RNA-seq cohorts (NCBI GEO), and 76 deterministic local `google/cellgemma-e4b` transcriptomic perturbation experiments.
 
 ## Key Outcomes
 - **Altered Scaffold Library (`24` Compounds, `0` PAINS):** Rational medicinal chemistry modifications across three core mechanisms (peripheralized low-$\mathrm{p}K_a$ MOR `ANA-NF1..3`, peripherally restricted CB2 `ANA-CB1..3`, and NaV1.8/SIGMAR1 hybrids `ANA-NV1..2`, `ANA-SG1`; SA scores `2.24–4.39`).
